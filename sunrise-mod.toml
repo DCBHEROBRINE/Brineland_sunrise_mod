@@ -1,0 +1,7 @@
+id = "brineland"
+name = "Brineland"
+version = "0.1.0"
+description = "Black-themed Lunar & Essential inspired client HUD and quick tools."
+
+[native]
+sunrise = "nightly"
