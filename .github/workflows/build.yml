@@ -1,16 +1,16 @@
-​name: Build Smod
-on:push
-​jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- uses: dtolnay/rust-toolchain@nightly
-- name: Install Sunrise CLI
-run: cargo install --git https://github.com/Sunrise-Mod/cargo-sunrise-mod.git
-- name: Build mod
-run: cargo sunrise-mod build
-- uses: actions/upload-artifact@v4
-with:
-name: brineland
-path: target/
+name: Build Smod
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install Sunrise CLI
+        run: cargo install --git https://github.com/Sunrise-Mod/cargo-sunrise-mod.git
+      - name: Build mod
+        run: cargo sunrise-mod build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brineland
+          path: target/
