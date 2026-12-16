@@ -7,12 +7,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
-
+      
       - name: Install Sunrise CLI
-        run: cargo install cargo-sunrise-mod
+        run: cargo install --git https://github.com/Brineland/cargo-sunrise-mod
 
       - name: Build mod
-        run: cargo sunrise-mod build
+        run: cargo sunrise-mod
 
       - uses: actions/upload-artifact@v4
         with:
