@@ -8,23 +8,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
         with:
           cache-on-failure: true
       - name: Install Sunrise tool
         run: cargo install --locked --git https://github.com/sunrise-org/sunrise --rev $PIN cargo-sunrise-mod
-      - name: Create starter
-        run: cargo sunrise-mod new brineland --template native
-      - name: Show starter files
-        run: |
-          cd brineland
-          cat Cargo.toml sunrise-mod.toml src/lib.rs
-      - name: Build starter
-        run: |
-          cd brineland
-          cargo sunrise-mod build --update-lock
+      - name: Build Brineland mod
+        run: cargo sunrise-mod build --update-lock
       - uses: actions/upload-artifact@v4
         with:
           name: brineland
-          path: brineland/target/sunrise-mod/*.smod
+          path: target/sunrise-mod/*.smod
