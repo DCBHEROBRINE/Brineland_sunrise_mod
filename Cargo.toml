@@ -1,10 +1,7 @@
 [package]
-name = "brineland"
+name = "mod-brineland"
 version = "0.1.0"
 edition = "2024"
 
-[lib]
-crate-type = ["cdylib"]
-
 [dependencies]
-mod_api = { path = ".sunrise/sdk" }
+sunrise-mod-api = { path = ".sunrise/sdk/api/crates/sunrise-mod-api" }
