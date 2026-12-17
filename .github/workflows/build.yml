@@ -21,3 +21,6 @@ jobs:
         with:
           name: brineland
           path: target/sunrise-mod/*.smod
+      - name: Find HUD API
+        run: |
+          grep -rniE "fn [a-z_]*(hud|gui|fps|ping|text_scaled)[a-z_]*" .sunrise/sdk --include=*.rs | head -100 || true
