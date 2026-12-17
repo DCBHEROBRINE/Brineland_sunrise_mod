@@ -1,3 +1,10 @@
-id = "brineland_sunrise_mod"
-name = "Brineland Sunrise Mod"
+id = "brineland"
+name = "Brineland"
 version = "0.1.0"
+description = "Brineland Black-Themed Client Mod"
+authors = ["DCBHEROBRINE"]
+side = "both"
+
+[native]
+game = "26.3"
+sunrise = "94256510f74e6843754e0a93fd9e4da7e45b1056"
