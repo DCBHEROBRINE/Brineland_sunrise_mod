@@ -13,7 +13,7 @@ impl Hooks for Mod {
 }
 
 fn brineland_welcome(player: &str) -> String {
-    format!("§0[§5§lBRINELAND§0] §8» §7Welcome back, §d{player}§7! §8(§5Lunar §8| §5Feather §8| §5Essential Mode§8)")
+    format!("§0[§8§lBRINELAND§0] §8» §7Welcome back, §f{player}§7! §8Play in the dark.")
 }
 
 #[cfg(test)]
