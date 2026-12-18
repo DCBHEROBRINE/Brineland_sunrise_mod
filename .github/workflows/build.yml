@@ -18,9 +18,3 @@ jobs:
       - name: Build Brineland mod
         run: cargo sunrise-mod build --update-lock
       - uses: actions/upload-artifact@v4
-        with:
-          name: brineland
-          path: target/sunrise-mod/*.smod
-      - name: Find HUD API
-        run: |
-          grep -rniE "fn [a-z_]*(hud|gui|fps|ping|text_scaled)[a-z_]*" .sunrise/sdk --include=*.rs | head -100 || true
