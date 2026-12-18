@@ -22,23 +22,21 @@ jobs:
         with:
           name: brineland
           path: target/sunrise-mod/*.smod
-      - name: Dump notes for menu, armor and ping
+      - name: Dump notes 3
         if: always()
         run: |
           set +e
           V=.sunrise/sdk/api/crates/sunrise-mod-vocab
-          git clone --depth 1 https://github.com/arismoko/sunrise-tweaks ex
           {
-            echo "=== example gui.rs"; cat ex/src/gui.rs
-            echo "=== example lib.rs"; cat ex/src/lib.rs
-            echo "=== hooks"; grep -nE "fn (screen_[a-z_]+|mod_screen_[a-z_]+|[a-z_]*mouse[a-z_]*|[a-z_]*key_typed[a-z_]*|[a-z_]*char_typed[a-z_]*|[a-z_]*key_pressed[a-z_]*)\(" $V/generated/mod_api_generated.rs | cut -c1-300 | head -60
-            echo "=== latency"; grep -n -B14 "fn client_latency" $V/src/host/services.rs
-            echo "=== equipment"; grep -rn -A12 -E "enum EquipmentSlot|struct ItemStack\b" $V/src | head -60
-          } > notes2.txt 2>&1
-          wc -c notes2.txt
+            echo "=== ItemStack"; grep -n "pub fn" $V/src/item/item_stack.rs | cut -c1-200 | head -60
+            echo "=== EquipmentSlot"; grep -rn -A14 "pub enum EquipmentSlot\b" $V/src | head -30
+            echo "=== living refs"; grep -rnE "fn [a-z_]*(equipment|effects?|active_effect)[a-z_]*\(" $V/src | cut -c1-240 | head -40
+            echo "=== fov/zoom"; grep -rniE "fn [a-z_]*(fov|zoom)[a-z_]*\(" $V/src $V/generated | cut -c1-240 | head -30
+          } > notes3.txt 2>&1
+          wc -c notes3.txt
       - name: Upload notes
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: notes2
-          path: notes2.txt
+          name: notes3
+          path: notes3.txt
