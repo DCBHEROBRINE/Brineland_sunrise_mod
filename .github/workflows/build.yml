@@ -22,36 +22,23 @@ jobs:
         with:
           name: brineland
           path: target/sunrise-mod/*.smod
-      - name: Dump API notes
+      - name: Dump notes for menu, armor and ping
         if: always()
         run: |
           set +e
           V=.sunrise/sdk/api/crates/sunrise-mod-vocab
-          {
-            echo "=== files"; ls $V/src/host $V/src/client $V/src/parts
-            for f in $V/src/host/client_view.rs $V/src/host/draw.rs $V/src/host/client_input.rs $V/src/host/client_options.rs $V/src/parts/settings.rs $V/src/parts/key_mappings.rs; do echo "=== $f"; cat $f; done
-            echo "=== events"; grep -rn -A12 -E "struct (RenderGuiPostEvent|HealthHudEvent|GuiLayerPostEvent)" $V/src $V/generated
-            echo "=== GuiDraw"; grep -rn -A25 "enum GuiDraw" $V/src $V/generated
-            echo "=== player"; grep -rniE "fn [a-z_]*(player_pos|position|local_player|armor|equip|inventory|ping|latency|health|yaw|pitch)[a-z_]*\(" $V/src/host | head -80
-            echo "=== screen/menu API"; grep -rniE "fn [a-z_]*(screen|click|mouse|widget|mod_screen)[a-z_]*\(" $V/src/host $V/src/client | head -80
-          } > api-dump.txt 2>&1
-          wc -c api-dump.txt
-      - name: Fetch example mod source
-        if: always()
-        run: |
-          set +e
           git clone --depth 1 https://github.com/arismoko/sunrise-tweaks ex
           {
-            cat ex/Cargo.toml ex/sunrise-mod.toml
-            find ex/src -name '*.rs' | head -60
-            for f in $(find ex/src -name '*.rs' | head -12); do echo "=== $f"; head -c 12000 "$f"; done
-          } > example-src.txt 2>&1
-          wc -c example-src.txt
+            echo "=== example gui.rs"; cat ex/src/gui.rs
+            echo "=== example lib.rs"; cat ex/src/lib.rs
+            echo "=== hooks"; grep -nE "fn (screen_[a-z_]+|mod_screen_[a-z_]+|[a-z_]*mouse[a-z_]*|[a-z_]*key_typed[a-z_]*|[a-z_]*char_typed[a-z_]*|[a-z_]*key_pressed[a-z_]*)\(" $V/generated/mod_api_generated.rs | cut -c1-300 | head -60
+            echo "=== latency"; grep -n -B14 "fn client_latency" $V/src/host/services.rs
+            echo "=== equipment"; grep -rn -A12 -E "enum EquipmentSlot|struct ItemStack\b" $V/src | head -60
+          } > notes2.txt 2>&1
+          wc -c notes2.txt
       - name: Upload notes
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: api-dump
-          path: |
-            api-dump.txt
-            example-src.txt
+          name: notes2
+          path: notes2.txt
