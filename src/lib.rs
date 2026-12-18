@@ -135,18 +135,6 @@ impl Hooks for Mod {
         if !st.off[0] {
             lines.push(format!("{fps} FPS"));
         }
-        if !st.off[1] {
-            if let Some(e) = host.camera_entity() {
-                if let Some(p) = host.entity_position(e) {
-                    lines.push(format!("XYZ {:.1} {:.1} {:.1}", p[0], p[1], p[2]));
-                }
-                if let Some(yaw) = host.entity_head_yaw(e) {
-                    let i = ((yaw / 90.0).round() as i32).rem_euclid(4);
-                    let dir = ["South", "West", "North", "East"][i as usize];
-                    lines.push(format!("Facing {dir}"));
-                }
-            }
-        }
         panel(d, 4.0, 4.0, &lines);
 
         if !st.off[2] {
@@ -207,4 +195,4 @@ fn key_box(d: &mut dyn DrawContext, x: f32, y: f32, w: f32, h: f32, label: &str,
 
 fn brineland_welcome(player: &str) -> String {
     format!("§0[§8§lBRINELAND§0] §8» §7Welcome back, §f{player}§7! §8Play in the dark.")
-    }
+}
