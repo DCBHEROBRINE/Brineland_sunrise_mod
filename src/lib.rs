@@ -258,8 +258,8 @@ impl Hooks for Mod {
     }
 }
 
-fn ping(host: &dyn ClientHost) -> Option<u32> {
-    host.client_latency()
+fn ping(_host: &dyn ClientHost) -> Option<u32> {
+    None
 }
 
 fn coords(host: &dyn ClientHost) -> Vec<String> {
@@ -289,7 +289,12 @@ fn border(d: &mut dyn DrawContext, x: f32, y: f32, w: f32, h: f32) {
     d.fill([x + w - 1.0, y, 1.0, h], EDGE);
 }
 
-fn layout(page: Page, w: f32, h: f32, on: &[bool; 6]) -> (Vec<([f32; 4], &'static str, Act, Option<bool>)>, [f32; 4]) {
+fn layout(
+    page: Page,
+    w: f32,
+    h: f32,
+    on: &[bool; 6],
+) -> (Vec<([f32; 4], &'static str, Act, Option<bool>)>, [f32; 4]) {
     let mut items: Vec<(&'static str, Act, Option<bool>)> = Vec::new();
     match page {
         Page::Home => {
@@ -377,4 +382,4 @@ fn key_box(d: &mut dyn DrawContext, x: f32, y: f32, w: f32, h: f32, label: &str,
 
 fn brineland_welcome(player: &str) -> String {
     format!("§0[§8§lBRINELAND§0] §8» §7Welcome back, §f{player}§7! §8Play in the dark.")
-                 }
+                          }
