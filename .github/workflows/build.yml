@@ -17,4 +17,8 @@ jobs:
         run: cargo install --locked --git https://github.com/sunrise-org/sunrise --rev $PIN cargo-sunrise-mod
       - name: Build Brineland mod
         run: cargo sunrise-mod build --update-lock
-      - uses: actions/upload-artifact@v4
+      - name: Upload mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: brineland
+          path: target/sunrise-mod/*.smod
